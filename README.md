@@ -1,60 +1,60 @@
 # Elvis Guterres
 
-**Full-stack engineer in Porto Alegre, Brazil. Java and Spring Boot on the back, React on the front, and AI wired into how software gets shipped.**
+**Desenvolvedor full stack em São Paulo. Java e Spring Boot no backend, React no frontend e IA dentro do ciclo de entrega de software.**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square)](https://www.linkedin.com/in/eguterres) [![Email](https://img.shields.io/badge/Email-57606a?style=flat-square)](mailto:elvisjunior2002@gmail.com) [![ShadowRealm](https://img.shields.io/badge/ShadowRealm-live-6a4ce2?style=flat-square)](https://shadowrealmrpg.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square)](https://www.linkedin.com/in/eguterres) [![E-mail](https://img.shields.io/badge/E--mail-57606a?style=flat-square)](mailto:elvisjunior2002@gmail.com) [![ShadowRealm](https://img.shields.io/badge/ShadowRealm-no_ar-6a4ce2?style=flat-square)](https://shadowrealmrpg.com)
 
-I have spent 4+ years on insurance and finance systems, from architecture to production. I measure before I change something and measure again after. Most of my code is in private repositories, so this page describes the work and links to what you can open.
+São mais de 4 anos em sistemas de seguros e do setor financeiro, da arquitetura à produção. Meço antes de mudar e meço de novo depois. Quase todo o meu código fica em repositórios privados, então esta página descreve o trabalho e aponta para o que dá para abrir.
 
-## Recent results at work
+## Resultados recentes no trabalho
 
-| What I did | Before | After |
+| O que fiz | Antes | Depois |
 |---|---|---|
-| Piloted a Spring Boot service on Quarkus native, with contract tests proving the same HTTP behavior | 9 s startup<br/>464 MiB memory | **0.06 s startup<br/>36 MiB memory** |
-| Moved a geocoding engine out of the JVM heap and into PostGIS | 7 GiB max heap per pod | **256 MiB max heap per pod** |
-| Parallelized the E2E regression suite and cached its dependencies | ~48 min | **~15 min** |
-| Added hybrid search (BM25 + RRF) to the RAG service I built with Spring AI | Recall@5 of 0.73 | **Recall@5 of 0.80** |
+| Piloto de um serviço Spring Boot em Quarkus nativo, com testes de contrato provando o mesmo comportamento HTTP | startup de 9 s<br/>464 MiB de memória | **startup de 0,06 s<br/>36 MiB de memória** |
+| Tirei um motor de geocoding da heap da JVM e levei para o PostGIS | heap máxima de 7 GiB por pod | **heap máxima de 256 MiB por pod** |
+| Paralelizei a suíte de regressão E2E e coloquei cache nas dependências | ~48 min | **~15 min** |
+| Busca híbrida (BM25 + RRF) no serviço de RAG que construí com Spring AI | Recall@5 de 0,73 | **Recall@5 de 0,80** |
 
-I also built an MCP server that connects Claude Code to Azure DevOps, so an agent can take a work item to a tested pull request while people keep the approvals. The whole company adopted that workflow within two weeks.
+Também construí um MCP server que liga o Claude Code ao Azure DevOps: o agente leva um work item até um pull request testado, e as aprovações continuam com as pessoas. A empresa inteira adotou esse fluxo em duas semanas.
 
 ## ShadowRealm
 
-[<img src="./assets/shadowrealm-board.jpg" alt="ShadowRealm game board: a dungeon map with character and monster tokens, health bars and the scene panel" width="100%"/>](https://shadowrealmrpg.com)
+[<img src="./assets/shadowrealm-board.jpg" alt="Tabuleiro do ShadowRealm: mapa de masmorra com tokens de personagens e monstros, barras de vida e o painel de cenas" width="100%"/>](https://shadowrealmrpg.com)
 
-A virtual tabletop for RPG groups, in Portuguese and running in the browser. **Live at [shadowrealmrpg.com](https://shadowrealmrpg.com).** I design, build and operate all of it.
+Mesa virtual de RPG em português, direto no navegador. **No ar em [shadowrealmrpg.com](https://shadowrealmrpg.com).** Projeto, desenvolvo e opero tudo.
 
-- **Real-time table:** shared PixiJS board with tokens, walls and fog of war, plus chat and 3D physics dice, synced over WebSocket (STOMP).
-- **Native character sheets:** D&D 5e, Vampire V20 and One Piece RPG, stored as schema-driven JSONB, with Cyberpunk RED in development.
-- **AI features:** Claude traces the walls of a map from its image and turns PDF sheets into structured ones, with monthly quotas to control cost.
-- **Stack:** Java 21, Spring Boot 3.5, PostgreSQL, React 19, TypeScript, Playwright, Docker, Railway and Cloudflare.
+- **Mesa em tempo real:** tabuleiro compartilhado em PixiJS com tokens, paredes e névoa de guerra, além de chat e dados 3D com física, sincronizados por WebSocket (STOMP).
+- **Fichas nativas:** D&D 5e, Vampiro V20 e One Piece RPG, guardadas em JSONB orientado a schema, com Cyberpunk RED em desenvolvimento.
+- **IA:** o Claude traça as paredes do mapa a partir da imagem e transforma fichas em PDF em fichas estruturadas, com cota mensal para controlar o custo.
+- **Stack:** Java 21, Spring Boot 3.5, PostgreSQL, React 19, TypeScript, Playwright, Docker, Railway e Cloudflare.
 
-## Other projects
+## Outros projetos
 
-- **Study platform** (private): Go API, React and PostgreSQL, with a 39-tool MCP server that lets an agent research and create study plans, quizzes and flashcards.
-- **dnd-rag** (private): fully local RAG in Python over a 397-page rulebook, with bge-m3 embeddings, BM25 and GPU reranking. Queries take under a second.
-- **[Frontend styles gallery](https://github.com/ElvisGuterres/frontend-styles-gallery):** the same UI components built in 18 visual styles, in plain HTML, CSS and JavaScript. [See it live](https://elvisguterres.github.io/frontend-styles-gallery/).
-- **Right now:** a small narrative game in Godot 4.
+- **Plataforma de estudos** (privado): API em Go, React e PostgreSQL, com um MCP server de 39 ferramentas que deixa um agente pesquisar e montar planos de estudo, simulados e flashcards.
+- **dnd-rag** (privado): RAG 100% local em Python sobre um livro de regras de 397 páginas, com embeddings bge-m3, BM25 e reranking na GPU. Cada consulta leva menos de um segundo.
+- **[Galeria de estilos de frontend](https://github.com/ElvisGuterres/frontend-styles-gallery):** os mesmos componentes de interface em 18 estilos visuais, só com HTML, CSS e JavaScript. [Veja no ar](https://elvisguterres.github.io/frontend-styles-gallery/).
+- **Agora:** um pequeno jogo narrativo em Godot 4.
 
 ## Stack
 
-| Area | What I use |
+| Área | O que uso |
 |---|---|
 | **Backend** | Java 21, Spring Boot, Quarkus, Spring Security, JPA/Hibernate, Go |
-| **Data and messaging** | PostgreSQL, PostGIS, Apache Kafka, Redis, Flyway |
+| **Dados e mensageria** | PostgreSQL, PostGIS, Apache Kafka, Redis, Flyway |
 | **Frontend** | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, PixiJS |
-| **AI** | Claude API, AWS Bedrock, Spring AI, MCP servers, RAG, Python |
-| **Delivery** | Docker, Kubernetes, AWS, Azure DevOps, GitHub Actions, Datadog |
-| **Testing** | JUnit 5, Mockito, Testcontainers, Vitest, Playwright |
+| **IA** | Claude API, AWS Bedrock, Spring AI, MCP servers, RAG, Python |
+| **Entrega** | Docker, Kubernetes, AWS, Azure DevOps, GitHub Actions, Datadog |
+| **Testes** | JUnit 5, Mockito, Testcontainers, Vitest, Playwright |
 
-## Activity
+## Atividade
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"/>
-  <img src="./assets/activity-light.svg" alt="GitHub contributions per week over the last year, public and private" width="100%"/>
+  <img src="./assets/activity-light.svg" alt="Contribuições no GitHub por semana no último ano, públicas e privadas" width="100%"/>
 </picture>
 
-<sub>Public and private contributions, refreshed weekly by [a small script in this repo](./scripts/activity-card.mjs).</sub>
+<sub>Contribuições públicas e privadas, atualizadas toda semana por [um script deste repositório](./scripts/activity-card.mjs).</sub>
 
-## Let's talk
+## Vamos conversar
 
-I am open to mid-level and senior backend or full-stack roles, remote or hybrid in São Paulo, including international teams. Reach me on [LinkedIn](https://www.linkedin.com/in/eguterres) or by [email](mailto:elvisjunior2002@gmail.com).
+Estou aberto a vagas de backend ou full stack, de nível pleno ou sênior, remotas ou presenciais e híbridas em São Paulo, inclusive em times internacionais. Me chame no [LinkedIn](https://www.linkedin.com/in/eguterres) ou por [e-mail](mailto:elvisjunior2002@gmail.com).

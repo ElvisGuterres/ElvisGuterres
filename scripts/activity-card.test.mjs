@@ -45,6 +45,8 @@ test('renders an accessible SVG with the total and one bar per active week', () 
   const svg = renderCard(summarize(calendar), THEMES.dark);
 
   assert.match(svg, /role="img"/);
-  assert.match(svg, /1,234/);
+  assert.match(svg, /1\.234/);
+  assert.match(svg, /contribuições no último ano/);
+  assert.match(svg, /a partir de 11 de janeiro/);
   assert.equal(svg.match(/class="bar"/g).length, 2);
 });

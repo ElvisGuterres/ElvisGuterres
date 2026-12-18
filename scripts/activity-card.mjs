@@ -26,10 +26,14 @@ const BAR_GAP = 3;
 const BAR_RADIUS = 3;
 const MIN_BAR_HEIGHT = 2;
 const MIN_WEEKS_BETWEEN_LABELS = 3;
+const STATS_LEFT = 330;
+const STATS_SPACING = 170;
 
-const formatNumber = (value) => value.toLocaleString('en-US');
+const LOCALE = 'pt-BR';
+
+const formatNumber = (value) => value.toLocaleString(LOCALE);
 const formatDate = (iso, options) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(LOCALE, { ...options, timeZone: 'UTC' });
 
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 
@@ -93,20 +97,20 @@ function renderMonthLabels(weeks, slot) {
     })
     .map(({ week, index }) => {
       const x = (PLOT.left + index * slot).toFixed(1);
-      return `<text class="muted" x="${x}" y="${PLOT.bottom + 20}">${formatDate(week.start, { month: 'short' })}</text>`;
+      return `<text class="muted" x="${x}" y="${PLOT.bottom + 20}">${formatDate(week.start, { month: 'short' }).replace('.', '')}</text>`;
     })
     .join('');
 }
 
 function renderStats({ activeDays, longestStreak, busiestWeek }) {
   const stats = [
-    { value: formatNumber(activeDays), label: 'active days' },
-    { value: `${formatNumber(longestStreak)} days`, label: 'longest streak' },
-    { value: formatNumber(busiestWeek.count), label: 'in the busiest week' },
+    { value: formatNumber(activeDays), label: 'dias com atividade' },
+    { value: `${formatNumber(longestStreak)} dias`, label: 'maior sequência' },
+    { value: formatNumber(busiestWeek.count), label: 'na semana mais intensa' },
   ];
   return stats
     .map(({ value, label }, index) => {
-      const x = 420 + index * 145;
+      const x = STATS_LEFT + index * STATS_SPACING;
       return `<text class="stat" x="${x}" y="36">${value}</text><text class="muted" x="${x}" y="58">${label}</text>`;
     })
     .join('');
@@ -117,8 +121,8 @@ export function renderCard(summary, theme) {
   const slot = (PLOT.right - PLOT.left) / weeks.length;
   const peak = Math.max(1, busiestWeek.count);
   const label =
-    `${formatNumber(total)} GitHub contributions in the last year, public and private. ` +
-    `Busiest week: ${formatNumber(busiestWeek.count)}, starting ${formatDate(busiestWeek.start, { month: 'long', day: 'numeric' })}.`;
+    `${formatNumber(total)} contribuições no GitHub no último ano, públicas e privadas. ` +
+    `Semana mais intensa: ${formatNumber(busiestWeek.count)}, a partir de ${formatDate(busiestWeek.start, { month: 'long', day: 'numeric' })}.`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.width}" height="${CARD.height}" viewBox="0 0 ${CARD.width} ${CARD.height}" role="img" aria-label="${label}">
 <style>
@@ -129,7 +133,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 .bar{fill:${theme.bar}}
 </style>
 <text class="total" x="0" y="38">${formatNumber(total)}</text>
-<text class="muted" x="0" y="60">contributions in the last year, per week</text>
+<text class="muted" x="0" y="60">contribuições no último ano, por semana</text>
 ${renderStats(summary)}
 ${renderBars(weeks, peak, slot)}
 <line x1="${PLOT.left}" x2="${PLOT.right}" y1="${PLOT.bottom}" y2="${PLOT.bottom}" stroke="${theme.line}"/>
